@@ -1,6 +1,7 @@
 ﻿using CSharpBasics;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
+Console.InputEncoding = System.Text.Encoding.UTF8;
 
 // ขั้นตอนที่ 3: สร้างรายการอุปกรณ์ครบ 10 รายการ (4 ประเภท)
 var items = new List<Equipment>
@@ -45,6 +46,19 @@ Console.WriteLine("\nกำลังโหลดข้อมูล...");
 int total = await CountFromServerAsync(items);
 Console.WriteLine($"โหลดเสร็จ พบ {total} รายการ");
 
+// ขั้นตอนที่ 6: งานเพิ่มเติม (หาอุปกรณ์ที่ถูกยืมทั้งหมด และแสดงชื่ออุปกรณ์ที่ยาวที่สุด)
+var borrowed = items.Where(e => !e.IsAvailable);
+Console.WriteLine("\n=== อุปกรณ์ที่ถูกยืมทั้งหมด ===");
+foreach (var e in borrowed) Console.WriteLine(e);
+
+var longestNameEquipment = items.OrderByDescending(e => e.Name.Length).FirstOrDefault();
+Console.WriteLine("\n=== ชื่ออุปกรณ์ที่ยาวที่สุด ===");
+if (longestNameEquipment != null)
+{
+    Console.WriteLine($"{longestNameEquipment.Name} (ความยาว {longestNameEquipment.Name.Length} ตัวอักษร)");
+}
+
+// เมธอด static ต้องเขียนไว้ท้ายไฟล์ ต่อจากคำสั่งอื่นทั้งหมด
 static async Task<int> CountFromServerAsync(List<Equipment> list)
 {
     await Task.Delay(2000); // จำลองการรอเครื่องแม่ข่าย
